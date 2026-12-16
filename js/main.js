@@ -195,6 +195,7 @@ function needsDarkText(hex) {
     const badges = [];
     if (book.isLaunch) badges.push(buildBadge('#F07020', 'LANZAMIENTO', '#FFFEF7'));
     if (book.isNew)   badges.push(buildBadge('#1A1A1A', 'NUEVO', '#F5C800'));
+    if (book.freeShipping) badges.push(buildBadge('#F5C800', 'ENVÍO GRATIS', '#1A1A1A'));
     if (!book.isLaunch && !book.inStock) badges.push(buildBadge('#9E9E9E', 'AGOTADO', '#1A1A1A'));
     const badgesHtml = badges.length ? '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">' + badges.join('') + '</div>' : '';
 
@@ -317,6 +318,7 @@ function needsDarkText(hex) {
     const badges = [];
     if (book.isLaunch) badges.push(buildBadge('#F07020', 'LANZAMIENTO', '#FFFEF7'));
     if (book.isNew)   badges.push(buildBadge('#1A1A1A', 'NUEVO', '#F5C800'));
+    if (book.freeShipping) badges.push(buildBadge('#F5C800', 'ENVÍO GRATIS', '#1A1A1A'));
     if (!book.isLaunch && !book.inStock) badges.push(buildBadge('#9E9E9E', 'AGOTADO', '#1A1A1A'));
     const badgesHtml = badges.length ? '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;">' + badges.join('') + '</div>' : '';
 
