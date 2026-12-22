@@ -157,7 +157,7 @@ function needsDarkText(hex) {
         if (activeCategory !== 'all' && b.category !== activeCategory) return false;
         if (searchQuery) {
           const q = searchQuery.toLowerCase();
-          return b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+          return (b.title || '').toLowerCase().includes(q) || (b.author || '').toLowerCase().includes(q);
         }
         return true;
       })
@@ -246,7 +246,7 @@ function needsDarkText(hex) {
         + 'font-style:italic;font-size:0.8125rem;color:rgba(26,26,26,0.65);margin:0 0 4px;">' + escHtml(book.subtitle) + '</p>' : '')
 
       // Author
-      + '<p style="font-style:italic;font-size:0.8125rem;color:rgba(26,26,26,0.65);margin:0 0 10px;">' + escHtml(book.author) + '</p>'
+      + (book.author ? '<p style="font-style:italic;font-size:0.8125rem;color:rgba(26,26,26,0.65);margin:0 0 10px;">' + escHtml(book.author) + '</p>' : '')
 
       // Description
       + '<p class="line-clamp-3" style="font-size:0.875rem;color:rgba(26,26,26,0.7);line-height:1.55;'
@@ -348,7 +348,7 @@ function needsDarkText(hex) {
       + 'font-weight:700;font-size:1.5rem;line-height:1.25;color:#1A1A1A;margin:0 0 6px;">' + escHtml(book.title) + '</h2>'
       + (book.subtitle ? '<p class="font-display" style="font-family:\'Playfair Display\',Georgia,serif;'
         + 'font-style:italic;font-size:1rem;color:rgba(26,26,26,0.65);margin:0 0 6px;">' + escHtml(book.subtitle) + '</p>' : '')
-      + '<p style="font-style:italic;font-size:0.9375rem;color:rgba(26,26,26,0.65);margin:0 0 14px;">' + escHtml(book.author) + '</p>'
+      + (book.author ? '<p style="font-style:italic;font-size:0.9375rem;color:rgba(26,26,26,0.65);margin:0 0 14px;">' + escHtml(book.author) + '</p>' : '')
       + '<p class="font-mono" style="font-family:\'Space Mono\',monospace;font-size:0.6875rem;'
       + 'letter-spacing:0.08em;color:rgba(26,26,26,0.4);text-transform:uppercase;margin:0 0 16px;">'
       + catLabel + (book.year ? ' · ' + book.year : '') + (book.language ? ' · ' + book.language.toUpperCase() : '') + (book.isbn ? ' · ISBN ' + escHtml(book.isbn) : '') + '</p>'

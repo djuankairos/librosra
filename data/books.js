@@ -100,7 +100,7 @@ const BOOKS = [
     subtitle: 'Lynx',
     author: 'Josep Del Hoyo',
     category: 'avifauna',
-    price: 69900,
+    price: 75000,
     year: 2020,
     language: 'en',
     description: 'Primer volumen único totalmente ilustrado con todas las aves del mundo: 11.524 taxones, 20.865 ilustraciones, 11.558 mapas de distribución, códigos QR para videos y grabaciones sonoras por especie.',
